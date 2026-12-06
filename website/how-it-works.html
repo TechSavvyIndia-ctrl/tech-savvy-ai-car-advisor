@@ -1,78 +1,204 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>How it works | Tech Savvy AI Car Advisor</title>
-  <meta name="description" content="How the Tech Savvy AI Car Advisor turns your needs into car recommendations.">
-  <link rel="stylesheet" href="styles.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How it works | Tech Savvy AI Car Advisor</title>
+<meta name="description" content="See how the Tech Savvy AI Car Advisor turns your brief into three researched car recommendations, and what you can tell it.">
+<meta name="theme-color" content="#070d1a">
+<meta property="og:type" content="website">
+<meta property="og:title" content="How it works | Tech Savvy AI Car Advisor">
+<meta property="og:description" content="See how the Tech Savvy AI Car Advisor turns your brief into three researched car recommendations, and what you can tell it.">
+<meta property="og:site_name" content="Tech Savvy AI Car Advisor">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+<script>(function(){var d=document.documentElement;if('IntersectionObserver' in window&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches){d.classList.add('reveal-ready');setTimeout(function(){if(!window.__tsReady)d.classList.remove('reveal-ready')},3500)}})();</script>
+
 </head>
 <body>
-
-<header class="site">
-  <div class="wrap">
-    <a class="brand" href="index.html"><span class="brand-mark">TS</span> Tech Savvy</a>
-    <button class="menu-toggle" aria-label="Open menu" aria-expanded="false">&#9776;</button>
-    <nav class="main">
-      <a href="index.html">Home</a>
-      <a href="how-it-works.html" aria-current="page">How it works</a>
-      <a href="about.html">About</a>
-      <a href="contact.html">Contact</a>
-      <a class="btn" href="https://dwnvkwxtlpw5gcbwgece2a.streamlit.app" target="_blank" rel="noopener">Open the advisor</a>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap nav">
+    <a class="brand" href="index.html" aria-label="Tech Savvy AI Car Advisor, home"><span class="brand-mark" aria-hidden="true"><svg class="ico" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 16H3.8A.8.8 0 0 1 3 15.2v-2.7c0-.5.3-1 .8-1.2l1.7-2.7a2.4 2.4 0 0 1 2.1-1.3h8.2c.8 0 1.5.3 2 .9L20 11l.8.2c.5.2.8.7.8 1.2v2.8c0 .5-.4.8-.8.8H19"/><circle cx="7.5" cy="16" r="2"/><circle cx="16.5" cy="16" r="2"/><path d="M9.5 16h5"/></svg></span><span>Tech Savvy<small>AI Car Advisor</small></span></a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu"><span></span><span></span><span></span></button>
+    <nav id="nav-links" class="nav-links" aria-label="Main">
+      <a href="index.html">Home</a><a href="how-it-works.html" aria-current="page">How it works</a><a href="about.html">About</a><a href="contact.html">Contact</a>
+      <a class="btn btn-primary nav-cta" href="advisor.html">Open the advisor</a>
     </nav>
   </div>
 </header>
+<main id="main">
 
-<main>
-  <section class="hero">
-    <div class="wrap">
-      <p class="eyebrow">How it works</p>
-      <h1>From your needs to a shortlist in four steps.</h1>
-      <p class="lead">No jargon and no sign-up needed to start. Answer a few questions and the advisor does the research.</p>
-    </div>
-  </section>
-
-  <section class="soft">
-    <div class="wrap">
-      <div class="grid">
-        <div class="card"><div class="num">1</div><h3>Tell us about you</h3><p>Your budget, how many people ride with you, where you drive, and whether you prefer petrol, diesel, electric or hybrid.</p></div>
-        <div class="card"><div class="num">2</div><h3>We search</h3><p>The advisor looks at current information on models, prices and features that match your brief.</p></div>
-        <div class="card"><div class="num">3</div><h3>You get a shortlist</h3><p>You receive a set of suggestions, each with the reasons it fits and the trade-offs to know about.</p></div>
-        <div class="card"><div class="num">4</div><h3>Check and decide</h3><p>Take the shortlist to a test drive and a dealer. Confirm prices, specifications and availability before you buy.</p></div>
-      </div>
-    </div>
-  </section>
-
-  <section>
-    <div class="wrap">
-      <h2>Ready to try it?</h2>
-      <p class="lead">Open the advisor and tell it what you need.</p>
-      <div class="hero-actions">
-        <a class="btn" href="https://dwnvkwxtlpw5gcbwgece2a.streamlit.app" target="_blank" rel="noopener">Open the advisor</a>
-      </div>
-    </div>
-  </section>
-</main>
-
-<footer class="site">
+<section class="hero page-hero">
   <div class="wrap">
-    <span>&copy; 2026 Tech Savvy. All rights reserved.</span>
-    <nav>
-      <a href="about.html">About</a>
-      <a href="contact.html">Contact</a>
-      <a href="privacy.html">Privacy</a>
-      <a href="terms.html">Terms</a>
-    </nav>
+    <span class="pill"><span class="dot"></span>How it works</span>
+    <h1>From a few answers to <span class="grad">a clear shortlist.</span></h1>
+    <p class="lead">Here is what happens between your brief and your recommendations, and what you can tell the advisor.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="timeline">
+      <div class="t-step rv">
+        <div class="t-num">1</div>
+        <div>
+          <h3>Describe your brief</h3>
+          <p>You answer a short form in four parts. Defaults are fine if you are unsure about anything.</p>
+          <ul>
+            <li><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg> Vehicle and budget</li>
+            <li><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg> Engine and performance</li>
+            <li><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg> How you will use the car</li>
+            <li><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg> Anything else, in your own words</li>
+          </ul>
+        </div>
+      </div>
+      <div class="t-step rv">
+        <div class="t-num">2</div>
+        <div>
+          <h3>The advisor researches</h3>
+          <p>The AI searches the web for current prices, specifications and reviews, and compares cars that match your brief. A search can take a minute while it works.</p>
+        </div>
+      </div>
+      <div class="t-step rv">
+        <div class="t-num">3</div>
+        <div>
+          <h3>You get three picks</h3>
+          <p>You receive a short summary and three recommended cars, each with prices, mileage, pros, cons and sources, followed by a side-by-side comparison table.</p>
+        </div>
+      </div>
+      <div class="t-step rv">
+        <div class="t-num">4</div>
+        <div>
+          <h3>You check and decide</h3>
+          <p>Use the shortlist to plan test drives, and confirm prices, specifications and availability with a dealer before you buy. The final decision is always yours.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section alt">
+  <div class="wrap">
+    <div class="section-head rv">
+      <span class="eyebrow">What you can tell us</span>
+      <h2>Shape the search around you</h2>
+      <p class="lead">These are the options the advisor understands today.</p>
+    </div>
+    <div class="grid c3">
+      <div class="opt-card rv"><h3>Car type</h3><div class="chips"><span>Hatchback</span><span>Sedan</span><span>SUV</span><span>Compact SUV</span><span>Mid-size SUV</span><span>Full-size SUV</span><span>MPV / 7-Seater</span><span>Electric Vehicle</span></div></div>
+      <div class="opt-card rv"><h3>Budget (on-road)</h3><div class="chips"><span>&#8377;3 lakh to &#8377;200 lakh</span><span>New, used or both</span></div></div>
+      <div class="opt-card rv"><h3>Fuel</h3><div class="chips"><span>Petrol</span><span>Diesel</span><span>CNG</span><span>Hybrid</span><span>Electric</span></div></div>
+      <div class="opt-card rv"><h3>Transmission</h3><div class="chips"><span>Manual</span><span>Automatic</span><span>AMT</span><span>CVT</span><span>DCT</span></div></div>
+      <div class="opt-card rv"><h3>Minimum mileage</h3><div class="chips"><span>12+ km/l</span><span>15+ km/l</span><span>18+ km/l</span><span>20+ km/l</span><span>25+ km/l</span></div></div>
+      <div class="opt-card rv"><h3>Main usage</h3><div class="chips"><span>City commute</span><span>Highway / long distance</span><span>Family trips</span><span>Mixed city &amp; highway</span><span>Business / commercial</span><span>Off-road</span></div></div>
+      <div class="opt-card rv"><h3>Top priority</h3><div class="chips"><span>Balanced</span><span>Best mileage</span><span>Safety</span><span>Comfort</span><span>Performance</span><span>Low maintenance</span><span>Resale value</span><span>Features &amp; technology</span></div></div>
+      <div class="opt-card rv"><h3>Your city</h3><div class="chips"><span>For on-road price estimates</span></div></div>
+      <div class="opt-card rv"><h3>Anything else</h3><div class="chips"><span>7 seats</span><span>Sunroof</span><span>Ground clearance</span><span>Low service cost</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap split">
+    <div class="rv">
+      <div class="result-card" aria-hidden="true">
+        <div class="result-img"><svg class="ico" width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 16H3.8A.8.8 0 0 1 3 15.2v-2.7c0-.5.3-1 .8-1.2l1.7-2.7a2.4 2.4 0 0 1 2.1-1.3h8.2c.8 0 1.5.3 2 .9L20 11l.8.2c.5.2.8.7.8 1.2v2.8c0 .5-.4.8-.8.8H19"/><circle cx="7.5" cy="16" r="2"/><circle cx="16.5" cy="16" r="2"/><path d="M9.5 16h5"/></svg></div>
+        <div class="result-body">
+          <div class="tags"><span>Fuel type</span><span>Transmission</span></div>
+          <div class="kv">
+            <span>Ex-showroom</span><i></i>
+            <span>Estimated on-road</span><i></i>
+            <span>Mileage</span><i></i>
+            <span>Best for</span><i></i>
+          </div>
+          <div class="expanders">
+            <div>Pros <svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+            <div>Cons <svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 4l9 16H3L12 4z"/><path d="M12 10v4M12 17.3v.1"/></svg></div>
+            <div>Sources <svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="rv d1">
+      <span class="eyebrow">What you get back</span>
+      <h2>Three picks, explained</h2>
+      <p class="lead">Each recommendation is laid out the same way, so comparing is easy.</p>
+      <ul class="annot" style="margin-top:30px">
+        <li><span class="n">1</span><div><b>Prices that are clearly labelled</b><span>Ex-showroom and estimated on-road prices are shown separately.</span></div></li>
+        <li><span class="n">2</span><div><b>The facts that matter</b><span>Mileage, fuel type, transmission and who the car is best for.</span></div></li>
+        <li><span class="n">3</span><div><b>Pros, cons and sources</b><span>Open each list to see the trade-offs and the links the advisor used.</span></div></li>
+        <li><span class="n">4</span><div><b>A verification note</b><span>If something could not be confirmed, the advisor tells you what and why.</span></div></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="section alt">
+  <div class="wrap">
+    <div class="section-head center rv">
+      <span class="eyebrow">Good to know</span>
+      <h2>A few things to keep in mind</h2>
+    </div>
+    <div class="grid c3">
+      <div class="card hover-lift rv"><div class="icon-tile"><svg class="ico" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></div><h3>Search limits</h3><p>Each visit allows up to 5 searches. An identical search reuses its answer for up to an hour.</p></div>
+      <div class="card hover-lift rv d1"><div class="icon-tile"><svg class="ico" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 5h10M7 9.5h10"/><path d="M8 5c4.2 0 6 1.7 6 4.2s-1.8 4.3-6 4.3h-.2l6.2 6.5"/></svg></div><h3>Prices are estimates</h3><p>Prices vary by city, dealer and time. Always confirm with a dealer before you buy.</p></div>
+      <div class="card hover-lift rv d2"><div class="icon-tile"><svg class="ico" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="5" y="10.5" width="14" height="9.5" rx="2.5"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></svg></div><h3>Your privacy</h3><p>No account is needed. Read the <a href="privacy.html">privacy notice</a> to see how your search details are handled.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section tight">
+  <div class="wrap">
+    <div class="cta rv">
+      <h2>Ready to find your car?</h2>
+      <p>Tell the advisor what you need and get three researched picks, with prices and sources.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary btn-lg" href="advisor.html">Open the advisor <svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="btn btn-dark btn-lg" href="contact.html">Ask a question</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="index.html" aria-label="Tech Savvy AI Car Advisor, home"><span class="brand-mark" aria-hidden="true"><svg class="ico" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 16H3.8A.8.8 0 0 1 3 15.2v-2.7c0-.5.3-1 .8-1.2l1.7-2.7a2.4 2.4 0 0 1 2.1-1.3h8.2c.8 0 1.5.3 2 .9L20 11l.8.2c.5.2.8.7.8 1.2v2.8c0 .5-.4.8-.8.8H19"/><circle cx="7.5" cy="16" r="2"/><circle cx="16.5" cy="16" r="2"/><path d="M9.5 16h5"/></svg></span><span>Tech Savvy<small>AI Car Advisor</small></span></a>
+        <p>Smart, sourced car advice for buyers in India. Researched by AI, checked by you.</p>
+      </div>
+      <div>
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="how-it-works.html">How it works</a></li>
+          <li><a href="advisor.html">The advisor</a></li>
+          <li><a href="about.html">About</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Legal</h4>
+        <ul>
+          <li><a href="privacy.html">Privacy notice</a></li>
+          <li><a href="terms.html">Terms of use</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="mailto:prakash.techsavvyindia@gmail.com">prakash.techsavvyindia@gmail.com</a></li>
+          <li><a href="contact.html">Send a message</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; <span data-year>2026</span> Tech Savvy. All rights reserved.</span>
+      <span>Recommendations are AI-generated guidance. Confirm prices and details with a dealer before buying.</span>
+    </div>
   </div>
 </footer>
-
-<script>
-  const toggle = document.querySelector('.menu-toggle');
-  const nav = document.querySelector('nav.main');
-  toggle.addEventListener('click', () => {
-    const open = nav.classList.toggle('open');
-    toggle.setAttribute('aria-expanded', open);
-  });
-</script>
+<script src="site.js" defer></script>
 </body>
 </html>

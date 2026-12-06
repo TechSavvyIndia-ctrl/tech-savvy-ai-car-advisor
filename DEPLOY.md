@@ -5,7 +5,7 @@ The site has two parts:
 | Part | Files | Where it runs |
 |---|---|---|
 | The advisor (the search tool) | `app.py`, `main.py`, `requirements.txt`, `.streamlit/config.toml` | Streamlit Community Cloud |
-| The public website (landing, privacy, terms) | `website/` folder | Netlify (drag and drop) or GitHub Pages |
+| The public website (home, how it works, about, contact, advisor, privacy, terms) | `website/` folder | Netlify (drag and drop) or GitHub Pages |
 
 Nothing here is published yet. Work through the checklist first.
 
@@ -13,8 +13,8 @@ Nothing here is published yet. Work through the checklist first.
 
 1. **Rotate every key that was pasted into chat.** Create new Gemini and Tavily keys and revoke the old ones. Only the new keys go into the hosting settings in step 2.
 2. **Check billing.** The Gemini and Tavily usage is billed to your accounts. Free tiers have limits, and public visitors can use them up quickly. Set spending limits where the provider offers them, and watch usage after launch.
-3. **Set the public app address.** After step 2 gives you an address such as `https://your-app-name.streamlit.app`, open `website/index.html`, find the line `const APP_URL = ...` near the end of the page's script, and replace the address inside the quotes. Every link on the site uses that one setting.
-4. **Fill in the placeholders.** Add a contact email and a governing jurisdiction in `website/privacy.html` and `website/terms.html` (look for the square brackets).
+3. **Set the public app address.** After step 2 gives you an address such as `https://your-app-name.streamlit.app`, open `website/site.js`, find the line `var APP_URL = ...` near the top, and replace the address inside the quotes. The website's advisor page and the "Open in a new tab" links use that one setting. Also make the app public in Streamlit (the app's Share settings), or visitors will be sent to a Streamlit sign-in page.
+4. **Check the contact details.** Confirm the contact email and the governing jurisdiction shown on `website/privacy.html` and `website/terms.html`.
 5. **Get the legal pages reviewed.** The privacy notice and terms are drafts. Have a qualified adviser check them before launch.
 
 ## Step 1: Put the code on GitHub
@@ -52,11 +52,14 @@ TAVILY_API_KEY = "your-new-tavily-key"
 
 1. Go to netlify.com and open the drop page (Netlify Drop).
 2. Drag the `website` folder onto the page. You get a public address.
-3. Optional: connect your own domain name in the Netlify site settings.
+3. To update a live site later, open the site in Netlify, go to **Deploys**, and drag the `website` folder onto the box there.
+4. The contact form uses Netlify Forms. In the site's **Forms** settings, add an email notification so messages reach you.
+5. Optional: connect your own domain name in the Netlify site settings.
 
 ## Test before you share
 
-- Open the website, change a few choices, and click **Open this brief**. Check that the form is filled in, then click **Get my recommendations**.
+- Open the website, change a few choices in **Build your brief**, and click **Open in the advisor**. Check that the advisor page opens inside the site with your choices filled in, then click **Get my recommendations**.
+- Send a test message from the contact page and check that it appears under **Forms** in Netlify.
 - Open the privacy notice and the terms from the footer.
 - Try the search on a phone as well as a computer.
 
