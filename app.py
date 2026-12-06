@@ -101,6 +101,11 @@ div[data-testid="stVerticalBlockBorderWrapper"] { background: #0c1529; border-co
 .car-name { font-size: 20px; font-weight: 800; color: #f8fafc; margin-bottom: 2px; }
 .car-tag { display: inline-block; background: #1e3a8a; color: #bfdbfe; font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 999px; margin: 6px 6px 0 0; }
 
+/* Long prices wrap onto a second line instead of being cut off with "..." */
+div[data-testid="stMetricValue"] { font-size: 1.6rem !important; line-height: 1.3 !important; }
+div[data-testid="stMetricValue"] div[data-testid="stMarkdownContainer"],
+div[data-testid="stMetricValue"] p { white-space: normal !important; overflow: visible !important; text-overflow: clip !important; overflow-wrap: break-word; font-size: inherit !important; line-height: inherit !important; }
+
 .summary-box { background: #0c1529; border: 1px solid #1e2d4a; border-left: 4px solid #3b82f6; border-radius: 14px; padding: 20px 24px; color: #e2e8f0; line-height: 1.7; }
 .note-box { background: #1a1608; border: 1px solid #4a3f12; border-radius: 14px; padding: 16px 20px; color: #fde68a; font-size: 14px; }
 
