@@ -384,7 +384,7 @@ select:focus, input:focus, textarea:focus { outline: 3px solid var(--blue-300); 
 
 /* ---------- 404 ---------- */
 .center-page { min-height: 70vh; display: grid; place-items: center; text-align: center; }
-.big-code { font-size: clamp(90px, 18vw, 180px); font-weight: 700; letter-spacing: -0.06em; line-height: 1; }
+.big-code { font-size: clamp(90px, 18vw, 180px); font-weight: 700; letter-spacing: -0.06em; line-height: 1; background: linear-gradient(135deg, #2563eb, #7c3aed); -webkit-background-clip: text; background-clip: text; color: transparent; }
 
 /* ---------- Reveal on scroll ---------- */
 .reveal-ready .rv { opacity: 0; transform: translateY(18px); transition: opacity 0.7s ease, transform 0.7s ease; }
