@@ -1,1114 +1,131 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<script>document.documentElement.classList.add('js');</script>
-<title>Tech Savvy AI Car Advisor | Find the car that fits your life</title>
-<meta name="description" content="Tech Savvy AI Car Advisor researches current Indian car prices, specs and reviews, then recommends three cars that fit your budget, fuel, gearbox and usage, with sources.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<style>
-  :root {
-    --ink: #0a0a0b;
-    --ink-2: #111114;
-    --ink-3: #18181d;
-    --line: rgba(255, 255, 255, 0.08);
-    --line-2: rgba(255, 255, 255, 0.16);
-    --text: #f3f3ef;
-    --muted: #9a9aa4;
-    --accent: #d7ff3c;
-    --accent-ink: #0a0a0b;
-    --display: 'Space Grotesk', 'Inter', system-ui, sans-serif;
-    --body: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-    --mono: 'JetBrains Mono', ui-monospace, Consolas, monospace;
-  }
-
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  html { scroll-behavior: smooth; }
-  body {
-    background: var(--ink);
-    color: var(--text);
-    font-family: var(--body);
-    line-height: 1.6;
-    overflow-x: hidden;
-    -webkit-font-smoothing: antialiased;
-  }
-  /* subtle film grain for depth */
-  body::after {
-    content: "";
-    position: fixed;
-    inset: 0;
-    pointer-events: none;
-    z-index: 100;
-    opacity: 0.05;
-    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
-  }
-  a { color: inherit; text-decoration: none; }
-  section { position: relative; padding: 130px 0; scroll-margin-top: 80px; }
-  .wrap { width: min(1240px, 92%); margin: 0 auto; }
-
-  .mono {
-    font-family: var(--mono);
-    font-size: 12px;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: var(--muted);
-  }
-  .eyebrow {
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-    font-family: var(--mono);
-    font-size: 12px;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
-    color: var(--accent);
-  }
-  .eyebrow::before { content: ""; width: 22px; height: 1px; background: var(--accent); }
-  .sec-title {
-    font-family: var(--display);
-    font-weight: 600;
-    font-size: clamp(38px, 5.2vw, 72px);
-    line-height: 1;
-    letter-spacing: -0.035em;
-    margin-top: 18px;
-  }
-  .sec-title em { font-style: normal; color: var(--muted); }
-  .sec-head {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-end;
-    gap: 40px;
-    margin-bottom: 64px;
-    flex-wrap: wrap;
-  }
-  .sec-head p { color: var(--muted); font-size: 17px; max-width: 420px; }
-
-  /* ---------- NAV ---------- */
-  .nav {
-    position: fixed;
-    top: 0; left: 0; right: 0;
-    z-index: 50;
-    border-bottom: 1px solid transparent;
-    transition: background 0.3s, border-color 0.3s;
-  }
-  .nav.scrolled {
-    background: rgba(10, 10, 11, 0.82);
-    backdrop-filter: blur(14px);
-    border-color: var(--line);
-  }
-  .nav .wrap { height: 76px; display: flex; align-items: center; justify-content: space-between; }
-  .logo { display: flex; align-items: center; gap: 12px; }
-  .logo-mark {
-    width: 38px; height: 38px;
-    border-radius: 10px;
-    background: var(--accent);
-    color: var(--accent-ink);
-    display: grid; place-items: center;
-    font-family: var(--display);
-    font-weight: 700;
-    font-size: 15px;
-    letter-spacing: -0.02em;
-  }
-  .logo-text {
-    font-family: var(--display);
-    font-weight: 600;
-    font-size: 16px;
-    letter-spacing: 0.04em;
-    line-height: 1.1;
-  }
-  .logo-text small {
-    display: block;
-    font-family: var(--mono);
-    font-size: 10px;
-    letter-spacing: 0.18em;
-    color: var(--muted);
-    font-weight: 400;
-    text-transform: uppercase;
-  }
-  .links { display: flex; align-items: center; gap: 30px; }
-  .links a:not(.btn) { color: var(--muted); font-size: 14px; font-weight: 500; transition: color 0.2s; }
-  .links a:not(.btn):hover { color: var(--text); }
-
-  /* ---------- BUTTONS ---------- */
-  .btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-    height: 52px;
-    padding: 0 24px;
-    border-radius: 999px;
-    border: 1px solid transparent;
-    font-family: var(--body);
-    font-weight: 600;
-    font-size: 15px;
-    cursor: pointer;
-    transition: transform 0.25s, box-shadow 0.25s, background 0.25s, border-color 0.25s, color 0.25s;
-  }
-  .btn-accent { background: var(--accent); color: var(--accent-ink); }
-  .btn-accent:hover { transform: translateY(-2px); box-shadow: 0 14px 40px -12px rgba(215, 255, 60, 0.55); }
-  .btn-line { border-color: var(--line-2); color: var(--text); }
-  .btn-line:hover { border-color: var(--text); }
-  .btn-sm { height: 40px; padding: 0 18px; font-size: 14px; }
-  .arrow { display: inline-block; transition: transform 0.25s; }
-  .btn:hover .arrow { transform: translateX(4px); }
-
-  /* ---------- HERO ---------- */
-  .hero { position: relative; padding: 160px 0 60px; overflow: hidden; }
-  .hero-glow {
-    position: absolute;
-    width: 920px; height: 920px;
-    top: -420px; right: -300px;
-    border-radius: 50%;
-    background: radial-gradient(closest-side, rgba(215, 255, 60, 0.14), transparent);
-    pointer-events: none;
-  }
-  .hero-top { display: grid; grid-template-columns: 1.5fr 1fr; gap: 48px; align-items: end; }
-  h1 {
-    font-family: var(--display);
-    font-weight: 600;
-    font-size: clamp(54px, 8.4vw, 128px);
-    line-height: 0.92;
-    letter-spacing: -0.045em;
-    margin-top: 22px;
-  }
-  h1 .acc { color: var(--accent); }
-  h1 .outline { -webkit-text-stroke: 1.5px var(--text); color: transparent; }
-  .hero-side p { color: var(--muted); font-size: 18px; max-width: 440px; }
-  .hero-cta { display: flex; gap: 12px; margin-top: 28px; flex-wrap: wrap; }
-
-  /* ---------- LIVE CONFIGURATOR ---------- */
-  .console {
-    margin-top: 70px;
-    display: grid;
-    grid-template-columns: 1.05fr 1fr;
-    border: 1px solid var(--line-2);
-    border-radius: 28px;
-    overflow: hidden;
-    background: var(--ink-2);
-    box-shadow: 0 60px 120px -60px rgba(0, 0, 0, 0.9);
-  }
-  .controls { padding: 40px; display: grid; gap: 30px; align-content: start; }
-  .ctl-head { display: flex; justify-content: space-between; align-items: center; }
-  .ctl-head h3 { font-family: var(--display); font-size: 22px; font-weight: 600; letter-spacing: -0.02em; }
-  .field .lbl {
-    display: block;
-    font-family: var(--mono);
-    font-size: 11.5px;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: var(--muted);
-    margin-bottom: 12px;
-  }
-  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
-  .chip {
-    height: 40px;
-    padding: 0 16px;
-    border-radius: 999px;
-    border: 1px solid var(--line-2);
-    background: transparent;
-    color: var(--text);
-    font: 500 14px var(--body);
-    cursor: pointer;
-    transition: all 0.2s;
-  }
-  .chip:hover { border-color: var(--text); }
-  .chip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); font-weight: 600; }
-  .seg {
-    display: inline-flex;
-    flex-wrap: wrap;
-    gap: 4px;
-    padding: 4px;
-    border-radius: 14px;
-    background: var(--ink-3);
-    border: 1px solid var(--line);
-  }
-  .seg button {
-    height: 38px;
-    padding: 0 14px;
-    border: 0;
-    border-radius: 10px;
-    background: transparent;
-    color: var(--muted);
-    font: 500 14px var(--body);
-    cursor: pointer;
-    transition: all 0.2s;
-  }
-  .seg button:hover { color: var(--text); }
-  .seg button[aria-pressed="true"] { background: var(--text); color: var(--ink); font-weight: 600; }
-  .budget-val {
-    font-family: var(--display);
-    font-size: 44px;
-    font-weight: 600;
-    letter-spacing: -0.03em;
-    line-height: 1;
-    margin-bottom: 16px;
-  }
-  .budget-val small { font-family: var(--body); font-size: 15px; color: var(--muted); font-weight: 500; margin-left: 8px; }
-  input[type="range"] {
-    -webkit-appearance: none;
-    appearance: none;
-    width: 100%;
-    height: 6px;
-    border-radius: 6px;
-    outline: none;
-    cursor: pointer;
-    background: linear-gradient(90deg, var(--accent) var(--p, 25%), #2a2a31 var(--p, 25%));
-  }
-  input[type="range"]::-webkit-slider-thumb {
-    -webkit-appearance: none;
-    width: 24px; height: 24px;
-    border-radius: 50%;
-    background: var(--text);
-    border: 5px solid var(--accent);
-    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.5);
-  }
-  input[type="range"]::-moz-range-thumb {
-    width: 18px; height: 18px;
-    border-radius: 50%;
-    background: var(--text);
-    border: 5px solid var(--accent);
-  }
-  .scale { display: flex; justify-content: space-between; font-family: var(--mono); font-size: 11px; color: #6f6f78; margin-top: 12px; }
-  .use-select {
-    width: 100%;
-    height: 50px;
-    border-radius: 14px;
-    background: var(--ink-3);
-    border: 1px solid var(--line-2);
-    color: var(--text);
-    font: 500 15px var(--body);
-    padding: 0 16px;
-    cursor: pointer;
-  }
-  .use-select:focus, .seg button:focus-visible, .chip:focus-visible, input[type="range"]:focus-visible {
-    outline: 2px solid var(--accent);
-    outline-offset: 3px;
-  }
-
-  .stage {
-    position: relative;
-    border-left: 1px solid var(--line);
-    padding: 40px;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    gap: 28px;
-    background-color: var(--ink-2);
-    background-image:
-      radial-gradient(520px 320px at 50% 35%, rgba(215, 255, 60, 0.1), transparent 70%),
-      linear-gradient(var(--line) 1px, transparent 1px),
-      linear-gradient(90deg, var(--line) 1px, transparent 1px);
-    background-size: auto, 44px 44px, 44px 44px;
-  }
-  .stage-top { display: flex; justify-content: space-between; align-items: center; }
-  .live {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    font-family: var(--mono);
-    font-size: 11.5px;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--accent);
-  }
-  .live::before {
-    content: "";
-    width: 7px; height: 7px;
-    border-radius: 50%;
-    background: var(--accent);
-    animation: pulse 2s infinite;
-  }
-  @keyframes pulse {
-    0% { box-shadow: 0 0 0 0 rgba(215, 255, 60, 0.6); }
-    70% { box-shadow: 0 0 0 10px rgba(215, 255, 60, 0); }
-    100% { box-shadow: 0 0 0 0 rgba(215, 255, 60, 0); }
-  }
-  .car-wrap { position: relative; width: 100%; aspect-ratio: 2 / 1; }
-  .car {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    opacity: 0;
-    transform: translateY(10px) scale(0.98);
-    transition: opacity 0.45s ease, transform 0.45s ease;
-  }
-  .car.on { opacity: 1; transform: none; }
-  .road-line {
-    position: absolute;
-    left: 4%; right: 4%;
-    bottom: 11%;
-    height: 2px;
-    background: repeating-linear-gradient(90deg, var(--accent) 0 18px, transparent 18px 34px);
-    opacity: 0.8;
-    animation: road 1.2s linear infinite;
-  }
-  @keyframes road { to { background-position: -34px 0; } }
-  .readout { border-top: 1px solid var(--line); padding-top: 24px; }
-  .brief-line {
-    font-family: var(--display);
-    font-size: clamp(19px, 2.1vw, 26px);
-    font-weight: 500;
-    letter-spacing: -0.02em;
-    line-height: 1.35;
-  }
-  .brief-line span { color: var(--accent); }
-  .stage-cta { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-top: 24px; flex-wrap: wrap; }
-  .stage-cta small { font-family: var(--mono); font-size: 11.5px; color: var(--muted); letter-spacing: 0.06em; }
-
-  /* ---------- MARQUEE ---------- */
-  .marquee {
-    border-block: 1px solid var(--line);
-    padding: 26px 0;
-    overflow: hidden;
-    white-space: nowrap;
-  }
-  .track { display: flex; width: max-content; animation: scroll 42s linear infinite; }
-  .set { display: flex; flex-shrink: 0; }
-  .set span {
-    font-family: var(--display);
-    font-size: 30px;
-    font-weight: 500;
-    letter-spacing: -0.02em;
-    color: #c4c4cc;
-  }
-  .set span::after { content: "✦"; color: var(--accent); margin: 0 28px; font-size: 18px; vertical-align: middle; }
-  @keyframes scroll { to { transform: translateX(-50%); } }
-
-  /* ---------- FEATURES (BENTO) ---------- */
-  .bento { display: grid; grid-template-columns: repeat(4, 1fr); grid-auto-rows: minmax(230px, auto); gap: 18px; }
-  .tile {
-    position: relative;
-    background: var(--ink-2);
-    border: 1px solid var(--line);
-    border-radius: 26px;
-    padding: 30px;
-    overflow: hidden;
-    transition: border-color 0.3s, transform 0.3s;
-  }
-  .tile:hover { border-color: var(--line-2); transform: translateY(-3px); }
-  .tile.big { grid-column: span 2; grid-row: span 2; }
-  .tile.two { grid-column: span 2; }
-  .tile.wide { grid-column: span 4; }
-  .tile-no { font-family: var(--mono); font-size: 12px; color: var(--accent); letter-spacing: 0.1em; }
-  .tile h3 {
-    font-family: var(--display);
-    font-weight: 600;
-    font-size: 24px;
-    letter-spacing: -0.02em;
-    line-height: 1.15;
-    margin: 18px 0 10px;
-  }
-  .tile p { color: var(--muted); font-size: 15px; max-width: 360px; }
-  .tile-visual { position: absolute; left: 30px; right: 30px; bottom: 30px; }
-  .bar-row { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; }
-  .bar-row span { width: 124px; font-family: var(--mono); font-size: 11.5px; color: var(--muted); letter-spacing: 0.04em; }
-  .bar { flex: 1; height: 10px; border-radius: 10px; background: #22222a; overflow: hidden; }
-  .bar i { display: block; height: 100%; border-radius: 10px; background: #4a4a55; }
-  .bar.hi i { background: var(--accent); }
-  .illustrative { font-family: var(--mono); font-size: 10.5px; color: #6f6f78; letter-spacing: 0.1em; text-transform: uppercase; margin-top: 4px; }
-  .city-chips { display: flex; flex-wrap: wrap; gap: 8px; }
-  .city-chips span { padding: 8px 14px; border-radius: 999px; border: 1px solid var(--line-2); font-size: 14px; color: #d4d4dc; }
-
-  /* ---------- HOW IT WORKS ---------- */
-  .steps { position: relative; display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
-  .steps::before {
-    content: "";
-    position: absolute;
-    top: 33px; left: 8%; right: 8%;
-    height: 1px;
-    background: linear-gradient(90deg, transparent, var(--line-2) 15%, var(--line-2) 85%, transparent);
-  }
-  .step { position: relative; }
-  .dot {
-    position: relative;
-    z-index: 1;
-    width: 68px; height: 68px;
-    border-radius: 50%;
-    background: var(--ink);
-    border: 1px solid var(--line-2);
-    display: grid; place-items: center;
-    font-family: var(--mono);
-    font-size: 14px;
-    color: var(--accent);
-    margin-bottom: 28px;
-  }
-  .step h3 { font-family: var(--display); font-size: 26px; font-weight: 600; letter-spacing: -0.02em; margin-bottom: 12px; }
-  .step p { color: var(--muted); font-size: 16px; max-width: 360px; }
-
-  /* ---------- OUTPUT ANATOMY ---------- */
-  .anat { display: grid; grid-template-columns: 1.1fr 1fr; gap: 72px; align-items: center; }
-  .anat-card {
-    background: var(--ink-2);
-    border: 1px solid var(--line-2);
-    border-radius: 26px;
-    padding: 28px;
-    box-shadow: 0 50px 100px -50px rgba(0, 0, 0, 0.9);
-  }
-  .anat-top { display: flex; justify-content: space-between; align-items: center; padding-bottom: 18px; border-bottom: 1px solid var(--line); }
-  .row { display: flex; align-items: center; gap: 14px; padding: 18px 0; border-bottom: 1px solid var(--line); }
-  .row:last-child { border-bottom: 0; }
-  .sk { height: 12px; border-radius: 8px; background: #23232b; flex: 0 0 auto; }
-  .sk.s { width: 90px; }
-  .sk.m { width: 150px; }
-  .sk.l { width: 240px; }
-  .sk.grow { flex: 1; }
-  .pin {
-    margin-left: auto;
-    flex: 0 0 28px;
-    width: 28px; height: 28px;
-    border-radius: 50%;
-    background: var(--accent);
-    color: var(--accent-ink);
-    font: 700 12px var(--mono);
-    display: grid; place-items: center;
-  }
-  .anat-list { display: grid; }
-  .anat-item { display: grid; grid-template-columns: 44px 1fr; gap: 16px; padding: 24px 0; border-bottom: 1px solid var(--line); }
-  .anat-item:first-child { padding-top: 0; }
-  .anat-item .pin { margin: 0; }
-  .anat-item h4 { font-family: var(--display); font-size: 20px; font-weight: 600; letter-spacing: -0.01em; margin-bottom: 4px; }
-  .anat-item p { color: var(--muted); font-size: 15px; }
-
-  /* ---------- STATEMENT ---------- */
-  .statement {
-    font-family: var(--display);
-    font-weight: 500;
-    font-size: clamp(34px, 4.8vw, 66px);
-    line-height: 1.08;
-    letter-spacing: -0.03em;
-    max-width: 1080px;
-  }
-  .statement .acc { color: var(--accent); }
-  .statement .dim { color: #55555e; }
-
-  /* ---------- FINAL CTA ---------- */
-  .final {
-    position: relative;
-    overflow: hidden;
-    background: var(--accent);
-    color: var(--accent-ink);
-    border-radius: 36px;
-    padding: 110px 56px;
-  }
-  .final .eyebrow { color: var(--accent-ink); }
-  .final .eyebrow::before { background: var(--accent-ink); }
-  .final h2 {
-    font-family: var(--display);
-    font-weight: 600;
-    font-size: clamp(46px, 7vw, 104px);
-    line-height: 0.92;
-    letter-spacing: -0.045em;
-    margin-top: 22px;
-    max-width: 920px;
-  }
-  .final p { font-size: 18px; max-width: 520px; margin: 26px 0 38px; color: #2a3300; }
-  .final .btn { background: var(--accent-ink); color: var(--accent); }
-  .final .btn:hover { box-shadow: 0 14px 40px -12px rgba(0, 0, 0, 0.5); }
-  .ring {
-    position: absolute;
-    right: -180px; top: -180px;
-    width: 560px; height: 560px;
-    border-radius: 50%;
-    border: 1px solid rgba(10, 10, 11, 0.18);
-    box-shadow: 0 0 0 90px rgba(10, 10, 11, 0.035), 0 0 0 180px rgba(10, 10, 11, 0.025);
-    pointer-events: none;
-  }
-
-  /* ---------- FAQ ---------- */
-  .faq { display: grid; grid-template-columns: 1fr 1.4fr; gap: 72px; align-items: start; }
-  .faq-list details { border-bottom: 1px solid var(--line); padding: 24px 0; }
-  .faq-list details:first-child { border-top: 1px solid var(--line); }
-  .faq-list summary {
-    list-style: none;
-    cursor: pointer;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 20px;
-    font-family: var(--display);
-    font-size: 20px;
-    font-weight: 500;
-    letter-spacing: -0.01em;
-  }
-  .faq-list summary::-webkit-details-marker { display: none; }
-  .faq-list summary::after {
-    content: "+";
-    font-family: var(--mono);
-    font-size: 22px;
-    color: var(--accent);
-    transition: transform 0.25s;
-  }
-  .faq-list details[open] summary::after { transform: rotate(45deg); }
-  .faq-list details p { color: var(--muted); margin-top: 14px; max-width: 620px; font-size: 16px; }
-
-  /* ---------- FOOTER ---------- */
-  footer { border-top: 1px solid var(--line); padding: 90px 0 0; overflow: hidden; }
-  .foot-grid { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 40px; }
-  .foot-grid p { color: var(--muted); font-size: 15px; max-width: 340px; margin-top: 16px; }
-  .foot-grid h5 {
-    font-family: var(--mono);
-    font-size: 11.5px;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: var(--muted);
-    font-weight: 400;
-    margin-bottom: 16px;
-  }
-  .foot-grid a { display: block; color: var(--text); font-size: 15px; margin-bottom: 10px; opacity: 0.85; transition: color 0.2s, opacity 0.2s; }
-  .foot-grid a:hover { opacity: 1; color: var(--accent); }
-  .giant {
-    font-family: var(--display);
-    font-weight: 700;
-    font-size: clamp(60px, 16.5vw, 240px);
-    letter-spacing: -0.06em;
-    line-height: 0.8;
-    color: transparent;
-    -webkit-text-stroke: 1px var(--line-2);
-    white-space: nowrap;
-    margin-top: 70px;
-    user-select: none;
-  }
-  .legal {
-    display: flex;
-    justify-content: space-between;
-    gap: 16px;
-    flex-wrap: wrap;
-    padding: 26px 0 34px;
-    margin-top: 24px;
-    border-top: 1px solid var(--line);
-    color: #6b6b75;
-    font-size: 13px;
-  }
-
-  /* ---------- REVEAL ---------- */
-  .js .rv { opacity: 0; transform: translateY(28px); transition: opacity 0.9s cubic-bezier(0.2, 0.7, 0.2, 1), transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1); }
-  .js .rv.in { opacity: 1; transform: none; }
-  .js .rv.d1 { transition-delay: 0.08s; }
-  .js .rv.d2 { transition-delay: 0.16s; }
-  .js .rv.d3 { transition-delay: 0.24s; }
-
-  /* ---------- RESPONSIVE ---------- */
-  @media (max-width: 1040px) {
-    .hero-top, .console, .anat, .faq { grid-template-columns: 1fr; }
-    .stage { border-left: 0; border-top: 1px solid var(--line); }
-    .bento { grid-template-columns: repeat(2, 1fr); }
-    .tile.big { grid-column: span 2; grid-row: span 1; min-height: 420px; }
-    .tile.two, .tile.wide { grid-column: span 2; }
-    .steps { grid-template-columns: 1fr; }
-    .steps::before { display: none; }
-    .foot-grid { grid-template-columns: 1fr 1fr; }
-    .links a:not(.btn) { display: none; }
-    .anat { gap: 48px; }
-  }
-  @media (max-width: 600px) {
-    section { padding: 90px 0; }
-    .hero { padding-top: 130px; }
-    .bento { grid-template-columns: 1fr; }
-    .tile.big, .tile.two, .tile.wide { grid-column: auto; grid-row: auto; }
-    .tile.big { min-height: 460px; }
-    .controls, .stage { padding: 26px; }
-    .final { padding: 72px 26px; }
-    .foot-grid { grid-template-columns: 1fr; }
-    .logo-text small { display: none; }
-    .set span { font-size: 22px; }
-    .bar-row span { width: 96px; }
-    .budget-val { font-size: 36px; }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
-    .js .rv { opacity: 1; transform: none; }
-  }
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tech Savvy AI Car Advisor | Find the car that fits your life</title>
+  <meta name="description" content="Tell us your budget, needs and driving habits. Tech Savvy AI Car Advisor recommends cars that fit your life in India.">
+  <link rel="stylesheet" href="styles.css">
 </head>
-<body id="top">
+<body>
 
-<!-- Shared SVG gradient for car bodies -->
-<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
-  <defs>
-    <linearGradient id="bodyGrad" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#f7f7f2"/>
-      <stop offset="1" stop-color="#8d8d97"/>
-    </linearGradient>
-  </defs>
-</svg>
-
-<!-- NAV -->
-<nav class="nav" id="nav">
+<header class="site">
   <div class="wrap">
-    <a href="#top" class="logo" aria-label="Tech Savvy AI Car Advisor home">
-      <span class="logo-mark">TS</span>
-      <span class="logo-text">TECH SAVVY<small>AI Car Advisor</small></span>
-    </a>
-    <div class="links">
-      <a href="#platform">Platform</a>
-      <a href="#how">How it works</a>
-      <a href="#output">Output</a>
-      <a href="#faq">FAQ</a>
-      <a class="btn btn-accent btn-sm" href="#" data-app-link target="_blank" rel="noopener">Run a search <span class="arrow">→</span></a>
-    </div>
-  </div>
-</nav>
-
-<!-- HERO -->
-<header class="hero">
-  <div class="hero-glow" aria-hidden="true"></div>
-  <div class="wrap">
-    <div class="hero-top">
-      <div>
-        <span class="eyebrow">AI car research · built for India</span>
-        <h1>Find the car that <span class="acc">fits</span> <span class="outline">your life.</span></h1>
-      </div>
-      <div class="hero-side">
-        <p>Set your budget, fuel, gearbox and how you drive. Our AI advisor researches current Indian prices and specifications, then returns three cars with trade-offs and sources.</p>
-        <div class="hero-cta">
-          <a class="btn btn-accent" href="#" data-app-link target="_blank" rel="noopener">Start a search <span class="arrow">→</span></a>
-          <a class="btn btn-line" href="#platform">Explore the platform</a>
-        </div>
-      </div>
-    </div>
-
-    <!-- Live configurator -->
-    <div class="console rv" id="platform">
-      <div class="controls">
-        <div class="ctl-head"><h3>Build your brief</h3><span class="mono">Try it</span></div>
-
-        <div class="field">
-          <span class="lbl" id="l-body">Body type</span>
-          <div class="chips" role="group" aria-labelledby="l-body">
-            <button class="chip" data-body="hatch" aria-pressed="false">Hatchback</button>
-            <button class="chip" data-body="sedan" aria-pressed="false">Sedan</button>
-            <button class="chip" data-body="suv" aria-pressed="true">SUV</button>
-            <button class="chip" data-body="mpv" aria-pressed="false">MPV</button>
-            <button class="chip" data-body="ev" aria-pressed="false">Electric</button>
-          </div>
-        </div>
-
-        <div class="field">
-          <span class="lbl" id="l-budget">Budget (on-road)</span>
-          <div class="budget-val"><span id="budgetVal">₹15 L</span><small>and below</small></div>
-          <input type="range" id="budget" min="3" max="60" step="0.5" value="15" aria-labelledby="l-budget">
-          <div class="scale"><span>₹3 L</span><span>₹30 L</span><span>₹60 L+</span></div>
-        </div>
-
-        <div class="field">
-          <span class="lbl" id="l-fuel">Fuel</span>
-          <div class="chips" role="group" aria-labelledby="l-fuel">
-            <button class="chip" data-fuel="Petrol" aria-pressed="true">Petrol</button>
-            <button class="chip" data-fuel="Diesel" aria-pressed="false">Diesel</button>
-            <button class="chip" data-fuel="CNG" aria-pressed="false">CNG</button>
-            <button class="chip" data-fuel="Hybrid" aria-pressed="false">Hybrid</button>
-            <button class="chip" data-fuel="Electric" aria-pressed="false">Electric</button>
-          </div>
-        </div>
-
-        <div class="field">
-          <span class="lbl" id="l-trans">Transmission</span>
-          <div class="seg" role="group" aria-labelledby="l-trans">
-            <button data-trans="Manual" aria-pressed="false">Manual</button>
-            <button data-trans="Automatic" aria-pressed="true">Automatic</button>
-            <button data-trans="Any" aria-pressed="false">Any</button>
-          </div>
-        </div>
-
-        <div class="field">
-          <span class="lbl" id="l-mil">Minimum mileage</span>
-          <div class="seg" role="group" aria-labelledby="l-mil">
-            <button data-mil="Any" aria-pressed="false">Any</button>
-            <button data-mil="12+ km/l" aria-pressed="false">12+</button>
-            <button data-mil="15+ km/l" aria-pressed="true">15+</button>
-            <button data-mil="18+ km/l" aria-pressed="false">18+</button>
-            <button data-mil="20+ km/l" aria-pressed="false">20+</button>
-          </div>
-        </div>
-
-        <div class="field">
-          <label class="lbl" for="use">Main use</label>
-          <select class="use-select" id="use">
-            <option>City commute</option>
-            <option>Highway / long distance</option>
-            <option selected>Family trips</option>
-            <option>Mixed city &amp; highway</option>
-            <option>Business / commercial</option>
-            <option>Off-road</option>
-          </select>
-        </div>
-      </div>
-
-      <div class="stage">
-        <div class="stage-top">
-          <span class="live">Live brief</span>
-          <span class="mono">Updates as you choose</span>
-        </div>
-
-        <div class="car-wrap" aria-hidden="true">
-          <!-- Hatchback -->
-          <svg class="car" data-for="hatch" viewBox="0 0 600 300">
-            <path fill="url(#bodyGrad)" d="M86 214 V182 Q88 164 116 160 L196 150 Q236 92 312 86 L372 86 Q420 92 444 142 L504 158 Q524 166 524 198 V214 Q524 226 508 226 H100 Q86 226 86 214 Z"/>
-            <path fill="#0a0a0b" opacity="0.72" d="M186 146 Q220 100 300 96 L366 96 Q402 100 424 140 Z"/>
-            <circle cx="186" cy="226" r="36" fill="#0a0a0b" stroke="#d7ff3c" stroke-width="3"/>
-            <circle cx="186" cy="226" r="14" fill="#6f6f78"/>
-            <circle cx="438" cy="226" r="36" fill="#0a0a0b" stroke="#d7ff3c" stroke-width="3"/>
-            <circle cx="438" cy="226" r="14" fill="#6f6f78"/>
-          </svg>
-          <!-- Sedan -->
-          <svg class="car" data-for="sedan" viewBox="0 0 600 300">
-            <path fill="url(#bodyGrad)" d="M50 200 L50 178 Q52 160 78 156 L150 146 Q196 84 292 78 L368 78 Q424 82 452 128 L516 142 Q552 150 554 180 L556 206 Q556 222 540 222 L64 222 Q50 222 50 200 Z"/>
-            <path fill="#0a0a0b" opacity="0.72" d="M180 150 Q218 96 292 90 L368 90 Q410 96 432 140 Z"/>
-            <circle cx="166" cy="222" r="38" fill="#0a0a0b" stroke="#d7ff3c" stroke-width="3"/>
-            <circle cx="166" cy="222" r="15" fill="#6f6f78"/>
-            <circle cx="448" cy="222" r="38" fill="#0a0a0b" stroke="#d7ff3c" stroke-width="3"/>
-            <circle cx="448" cy="222" r="15" fill="#6f6f78"/>
-          </svg>
-          <!-- SUV -->
-          <svg class="car" data-for="suv" viewBox="0 0 600 300">
-            <path fill="url(#bodyGrad)" d="M48 206 V150 Q50 118 84 112 L170 104 Q190 52 250 50 L420 50 Q470 54 486 110 L526 124 Q552 134 554 168 L556 206 Q556 222 540 222 L64 222 Q48 222 48 206 Z"/>
-            <path fill="#0a0a0b" opacity="0.72" d="M176 112 Q186 66 210 64 L420 64 Q460 70 476 112 Z"/>
-            <circle cx="150" cy="222" r="40" fill="#0a0a0b" stroke="#d7ff3c" stroke-width="3"/>
-            <circle cx="150" cy="222" r="16" fill="#6f6f78"/>
-            <circle cx="452" cy="222" r="40" fill="#0a0a0b" stroke="#d7ff3c" stroke-width="3"/>
-            <circle cx="452" cy="222" r="16" fill="#6f6f78"/>
-          </svg>
-          <!-- MPV -->
-          <svg class="car" data-for="mpv" viewBox="0 0 600 300">
-            <path fill="url(#bodyGrad)" d="M44 206 V130 Q46 100 80 96 L160 90 Q180 52 250 50 L440 50 Q500 54 520 110 L552 130 Q556 136 556 170 L556 206 Q556 222 540 222 L64 222 Q44 222 44 206 Z"/>
-            <path fill="#0a0a0b" opacity="0.72" d="M150 110 Q160 70 190 66 L440 66 Q490 72 506 112 Z"/>
-            <circle cx="150" cy="222" r="40" fill="#0a0a0b" stroke="#d7ff3c" stroke-width="3"/>
-            <circle cx="150" cy="222" r="16" fill="#6f6f78"/>
-            <circle cx="450" cy="222" r="40" fill="#0a0a0b" stroke="#d7ff3c" stroke-width="3"/>
-            <circle cx="450" cy="222" r="16" fill="#6f6f78"/>
-          </svg>
-          <!-- Electric -->
-          <svg class="car" data-for="ev" viewBox="0 0 600 300">
-            <path fill="url(#bodyGrad)" d="M50 200 L50 178 Q52 160 78 156 L150 146 Q196 84 292 78 L368 78 Q424 82 452 128 L516 142 Q552 150 554 180 L556 206 Q556 222 540 222 L64 222 Q50 222 50 200 Z"/>
-            <path fill="#0a0a0b" opacity="0.72" d="M180 150 Q218 96 292 90 L368 90 Q410 96 432 140 Z"/>
-            <path d="M506 172 L552 182" stroke="#d7ff3c" stroke-width="5" stroke-linecap="round"/>
-            <circle cx="166" cy="222" r="38" fill="#0a0a0b" stroke="#d7ff3c" stroke-width="3"/>
-            <circle cx="166" cy="222" r="15" fill="#6f6f78"/>
-            <circle cx="448" cy="222" r="38" fill="#0a0a0b" stroke="#d7ff3c" stroke-width="3"/>
-            <circle cx="448" cy="222" r="15" fill="#6f6f78"/>
-          </svg>
-          <div class="road-line"></div>
-        </div>
-
-        <div class="readout">
-          <p class="brief-line" id="brief" aria-live="polite"></p>
-          <div class="stage-cta">
-            <a class="btn btn-accent" id="runBtn" href="#" data-app-link target="_blank" rel="noopener">Open this brief <span class="arrow">→</span></a>
-            <small>Opens the AI advisor in a new tab</small>
-          </div>
-        </div>
-      </div>
-    </div>
+    <a class="brand" href="index.html"><span class="brand-mark">TS</span> Tech Savvy</a>
+    <button class="menu-toggle" aria-label="Open menu" aria-expanded="false">&#9776;</button>
+    <nav class="main">
+      <a href="index.html" aria-current="page">Home</a>
+      <a href="how-it-works.html">How it works</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+      <a class="btn" href="https://dwnvkwxtlpw5gcbwgece2a.streamlit.app" target="_blank" rel="noopener">Open the advisor</a>
+    </nav>
   </div>
 </header>
 
-<!-- MARQUEE -->
-<div class="marquee" aria-hidden="true">
-  <div class="track">
-    <div class="set">
-      <span>Ex-showroom prices</span><span>On-road estimates</span><span>Mileage vs your minimum</span><span>Pros &amp; cons</span><span>Cited sources</span><span>Photos</span><span>Any Indian city</span><span>Manual · AMT · CVT · DCT</span>
-    </div>
-    <div class="set">
-      <span>Ex-showroom prices</span><span>On-road estimates</span><span>Mileage vs your minimum</span><span>Pros &amp; cons</span><span>Cited sources</span><span>Photos</span><span>Any Indian city</span><span>Manual · AMT · CVT · DCT</span>
-    </div>
-  </div>
-</div>
-
-<!-- FEATURES -->
-<section>
-  <div class="wrap">
-    <div class="sec-head rv">
-      <div>
-        <span class="eyebrow">The platform</span>
-        <h2 class="sec-title">Everything a good<br>car decision <em>needs.</em></h2>
-      </div>
-      <p>One brief in, one clear shortlist out. The research and comparison happen behind the scenes.</p>
-    </div>
-
-    <div class="bento">
-      <article class="tile big rv">
-        <span class="tile-no">01</span>
-        <h3>Prices, separated<br>so nothing is hidden.</h3>
-        <p>Ex-showroom is the list price. On-road adds registration, insurance and road tax. Both are shown and labelled as estimates.</p>
-        <div class="tile-visual">
-          <div class="bar-row"><span>Ex-showroom</span><div class="bar"><i style="width:64%"></i></div></div>
-          <div class="bar-row"><span>On-road (est.)</span><div class="bar hi"><i style="width:88%"></i></div></div>
-          <div class="illustrative">Illustrative</div>
-        </div>
-      </article>
-      <article class="tile rv d1">
-        <span class="tile-no">02</span>
-        <h3>Mileage vs your minimum</h3>
-        <p>Set a km/l floor and see which cars clear it.</p>
-      </article>
-      <article class="tile rv d2">
-        <span class="tile-no">03</span>
-        <h3>Pros and cons, plainly</h3>
-        <p>Trade-offs in everyday language, not sales copy.</p>
-      </article>
-      <article class="tile rv d1">
-        <span class="tile-no">04</span>
-        <h3>Sources on every pick</h3>
-        <p>Each recommendation links to the pages it used.</p>
-      </article>
-      <article class="tile rv d2">
-        <span class="tile-no">05</span>
-        <h3>Photos to browse</h3>
-        <p>A lead photo for every car, with more to explore.</p>
-      </article>
-      <article class="tile wide rv">
-        <span class="tile-no">06</span>
-        <h3>Any Indian city</h3>
-        <p>On-road estimates adjust to where you live.</p>
-        <div class="tile-visual">
-          <div class="city-chips">
-            <span>Hyderabad</span><span>Bengaluru</span><span>Chennai</span><span>Mumbai</span><span>Delhi NCR</span><span>Pune</span><span>Vijayawada</span><span>Visakhapatnam</span><span>Your city</span>
-          </div>
-        </div>
-      </article>
-    </div>
-  </div>
-</section>
-
-<!-- HOW IT WORKS -->
-<section id="how" style="padding-top:20px;">
-  <div class="wrap">
-    <div class="sec-head rv">
-      <div>
-        <span class="eyebrow">How it works</span>
-        <h2 class="sec-title">From questions to a<br>shortlist in <em>minutes.</em></h2>
-      </div>
-      <p>Three steps. No account needed to start.</p>
-    </div>
-    <div class="steps">
-      <div class="step rv"><div class="dot">01</div><h3>Describe your brief</h3><p>Body type, budget, fuel, gearbox, mileage and how you drive. Defaults are fine if you are unsure.</p></div>
-      <div class="step rv d1"><div class="dot">02</div><h3>The AI researches</h3><p>The advisor searches current web sources and compares the cars that match your brief.</p></div>
-      <div class="step rv d2"><div class="dot">03</div><h3>Get a sourced shortlist</h3><p>Three cars with prices, mileage, pros, cons and photos, plus a side-by-side table. Each pick lists its sources.</p></div>
-    </div>
-  </div>
-</section>
-
-<!-- OUTPUT ANATOMY -->
-<section id="output">
-  <div class="wrap anat">
-    <div class="anat-card rv" aria-hidden="true">
-      <div class="anat-top"><span class="mono">Result layout</span><span class="mono">Example</span></div>
-      <div class="row"><div class="sk l"></div><span class="pin">A</span></div>
-      <div class="row"><div class="sk m"></div><div class="sk s"></div><div class="sk grow"></div><span class="pin">B</span></div>
-      <div class="row"><div class="sk m"></div><div class="sk grow"></div><span class="pin">C</span></div>
-      <div class="row"><div class="sk l"></div><span class="pin">D</span></div>
-      <div class="row"><div class="sk grow"></div></div>
-      <div class="row"><div class="sk s"></div><div class="sk s"></div><span class="pin">E</span></div>
-    </div>
-    <div class="rv d1">
-      <span class="eyebrow">What you get</span>
-      <h2 class="sec-title" style="margin-top:18px;">Every pick, <em>fully explained.</em></h2>
-      <div class="anat-list" style="margin-top:36px;">
-        <div class="anat-item"><span class="pin">A</span><div><h4>Top pick and best for</h4><p>The main recommendation and who it suits.</p></div></div>
-        <div class="anat-item"><span class="pin">B</span><div><h4>Price breakdown</h4><p>Ex-showroom and estimated on-road, shown separately.</p></div></div>
-        <div class="anat-item"><span class="pin">C</span><div><h4>Mileage check</h4><p>Compared against the minimum you set.</p></div></div>
-        <div class="anat-item"><span class="pin">D</span><div><h4>Pros and cons</h4><p>The trade-offs, in plain language.</p></div></div>
-        <div class="anat-item"><span class="pin">E</span><div><h4>Sources and verification</h4><p>Where each detail came from, and anything we could not confirm.</p></div></div>
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <p class="eyebrow">AI car research for India</p>
+      <h1>Find the car that fits your life.</h1>
+      <p class="lead">Tell us your budget, your daily driving and what matters most to you. We search current information and suggest cars that suit you, with the reasons behind each pick.</p>
+      <div class="hero-actions">
+        <a class="btn" href="https://dwnvkwxtlpw5gcbwgece2a.streamlit.app" target="_blank" rel="noopener">Start your search</a>
+        <a class="btn ghost" href="how-it-works.html">See how it works</a>
       </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<!-- STATEMENT -->
-<section style="padding-top:60px;">
-  <div class="wrap">
-    <p class="statement rv">We would rather tell you <span class="acc">we could not confirm a price</span> than <span class="dim">guess one.</span></p>
-  </div>
-</section>
-
-<!-- FINAL CTA -->
-<section style="padding-top:0;">
-  <div class="wrap">
-    <div class="final rv">
-      <div class="ring" aria-hidden="true"></div>
-      <span class="eyebrow">Start now</span>
-      <h2>Stop scrolling listings.<br>Start with a shortlist.</h2>
-      <p>Answer a few questions and get three cars worth visiting, with prices and sources.</p>
-      <a class="btn" href="#" data-app-link target="_blank" rel="noopener">Run my search <span class="arrow">→</span></a>
+  <section class="soft">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Why it's different</p>
+        <h2>Advice built around you, not a sales list.</h2>
+        <p class="lead">Most car sites rank models by what they want to sell. Here, you set the rules.</p>
+      </div>
+      <div class="grid">
+        <div class="card"><div class="num">1</div><h3>Your budget first</h3><p>Set a price range and we keep every suggestion inside it.</p></div>
+        <div class="card"><div class="num">2</div><h3>Your daily reality</h3><p>City traffic, family trips, long highway runs, parking. We factor them in.</p></div>
+        <div class="card"><div class="num">3</div><h3>Clear reasons</h3><p>Each recommendation explains why it fits, and what to check before you buy.</p></div>
+      </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<!-- FAQ -->
-<section id="faq">
-  <div class="wrap faq">
-    <div class="rv">
-      <span class="eyebrow">FAQ</span>
-      <h2 class="sec-title" style="margin-top:18px;">Questions,<br><em>answered.</em></h2>
+  <section>
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Example</p>
+        <h2>What a recommendation looks like</h2>
+        <p class="lead">An illustrative example of the format. Your results depend on your answers and current market information.</p>
+      </div>
+      <div class="example">
+        <h3>Family SUV, city and weekend trips</h3>
+        <dl>
+          <dt>Your budget</dt><dd>Around ₹15 lakh</dd>
+          <dt>Main use</dt><dd>Daily city driving, weekend trips</dd>
+          <dt>Preference</dt><dd>Automatic, petrol</dd>
+        </dl>
+        <p class="note" style="margin-top:16px">The advisor returns a shortlist with the reasons for each car, plus points to check on a test drive.</p>
+      </div>
     </div>
-    <div class="faq-list rv d1">
+  </section>
+
+  <section class="soft">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Questions</p>
+        <h2>Frequently asked questions</h2>
+      </div>
       <details>
-        <summary>Is Tech Savvy AI Car Advisor free to use?</summary>
-        <p>Searching is free for you. Results depend on the AI and search services behind the app, which can have usage limits.</p>
+        <summary>Is there a limit on searches?</summary>
+        <p>Yes. Each visit allows a limited number of searches so the service stays affordable for everyone.</p>
       </details>
       <details>
-        <summary>Are the prices accurate?</summary>
-        <p>Prices come from current web sources and vary by city, dealer and time. Ex-showroom and estimated on-road prices are shown separately. Always confirm with the dealer before buying.</p>
+        <summary>Does it sell cars?</summary>
+        <p>No. The advisor makes suggestions only. Always confirm prices and details with a dealer.</p>
       </details>
       <details>
-        <summary>Which cities are supported?</summary>
-        <p>Enter any Indian city. On-road prices are estimated for that location where information is available.</p>
+        <summary>Are the recommendations guaranteed?</summary>
+        <p>No. They are AI-generated suggestions based on the information you give and on current sources. Check specifications, prices and availability before you buy.</p>
       </details>
       <details>
-        <summary>Can I trust the recommendations?</summary>
-        <p>Each recommendation includes sources so you can check the details. Anything that could not be verified is flagged in the results.</p>
+        <summary>What information do you store?</summary>
+        <p>Read our <a href="privacy.html">privacy notice</a> for details on what is collected and how it is used.</p>
       </details>
     </div>
-  </div>
-</section>
+  </section>
 
-<!-- FOOTER -->
-<footer>
+  <section>
+    <div class="wrap">
+      <h2>Ready to find your car?</h2>
+      <p class="lead">It takes a couple of minutes.</p>
+      <div class="hero-actions">
+        <a class="btn" href="https://dwnvkwxtlpw5gcbwgece2a.streamlit.app" target="_blank" rel="noopener">Open the advisor</a>
+        <a class="btn ghost" href="contact.html">Ask a question</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
   <div class="wrap">
-    <div class="foot-grid">
-      <div>
-        <a href="#top" class="logo"><span class="logo-mark">TS</span><span class="logo-text">TECH SAVVY<small>AI Car Advisor</small></span></a>
-        <p>Independent, AI-powered car research for India. Guidance is based on publicly available information.</p>
-      </div>
-      <div>
-        <h5>Explore</h5>
-        <a href="#platform">Platform</a>
-        <a href="#how">How it works</a>
-        <a href="#output">Output</a>
-      </div>
-      <div>
-        <h5>Help</h5>
-        <a href="#faq">FAQ</a>
-        <a href="#" data-app-link target="_blank" rel="noopener">Run a search</a>
-        <a href="privacy.html">Privacy notice</a>
-        <a href="terms.html">Terms of use</a>
-      </div>
-    </div>
-    <div class="giant" aria-hidden="true">TECH SAVVY</div>
-    <div class="legal">
-      <span>© Tech Savvy AI Car Advisor</span>
-      <span>Prices vary by city and dealer. Verify before you buy.</span>
-    </div>
+    <span>&copy; 2026 Tech Savvy. All rights reserved.</span>
+    <nav>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="terms.html">Terms</a>
+    </nav>
   </div>
 </footer>
 
 <script>
-  // Nav background on scroll
-  const nav = document.getElementById('nav');
-  const onScroll = () => nav.classList.toggle('scrolled', window.scrollY > 24);
-  onScroll();
-  window.addEventListener('scroll', onScroll, { passive: true });
-
-  // Reveal on scroll
-  const io = new IntersectionObserver((entries) => {
-    entries.forEach((entry) => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('in');
-        io.unobserve(entry.target);
-      }
-    });
-  }, { threshold: 0.14 });
-  document.querySelectorAll('.rv').forEach((el) => io.observe(el));
-
-  // Live brief configurator
-  // The public address of the advisor app. Change this ONE line when the app is deployed.
-  // While testing on this computer, keep it as the local address.
-  const APP_URL = 'https://dwnvkwxtlpw5gcbwgece2a.streamlit.app';
-  const RUN_URL = APP_URL;
-  const BODY_LABEL = { hatch: 'Hatchback', sedan: 'Sedan', suv: 'SUV', mpv: 'MPV', ev: 'Electric' };
-  // Same labels the advisor form uses, so the brief fills it in exactly
-  const LINK_CAR_TYPE = { hatch: 'Hatchback', sedan: 'Sedan', suv: 'SUV (any size)', mpv: 'MPV / 7-Seater', ev: 'Electric Vehicle' };
-  const state = { body: 'suv', budget: 15, fuel: ['Petrol'], trans: 'Automatic', mil: '15+ km/l', use: 'Family trips' };
-
-  const budgetInput = document.getElementById('budget');
-  const budgetVal = document.getElementById('budgetVal');
-  const brief = document.getElementById('brief');
-  const useSelect = document.getElementById('use');
-  const runBtn = document.getElementById('runBtn');
-
-  const setPressed = (selector, attr, match) => {
-    document.querySelectorAll(selector).forEach((el) => {
-      el.setAttribute('aria-pressed', String(match(el)));
-    });
-  };
-
-  const span = (text) => '<span>' + text + '</span>';
-
-  function render() {
-    document.querySelectorAll('.car').forEach((car) => {
-      car.classList.toggle('on', car.dataset.for === state.body);
-    });
-    setPressed('[data-body]', 'aria-pressed', (el) => el.dataset.body === state.body);
-    setPressed('[data-fuel]', 'aria-pressed', (el) => state.fuel.includes(el.dataset.fuel));
-    setPressed('[data-trans]', 'aria-pressed', (el) => el.dataset.trans === state.trans);
-    setPressed('[data-mil]', 'aria-pressed', (el) => el.dataset.mil === state.mil);
-
-    const budgetText = state.budget >= 60 ? '₹60 L+' : '₹' + state.budget + ' L';
-    budgetVal.textContent = state.budget >= 60 ? '₹60 L+' : '₹' + state.budget + ' L';
-    budgetInput.style.setProperty('--p', ((state.budget - 3) / (60 - 3)) * 100 + '%');
-
-    const gearbox = state.trans === 'Any' ? 'any gearbox' : state.trans.toLowerCase() + ' gearbox';
-    const mileage = state.mil === 'Any' ? 'any mileage' : state.mil;
-    brief.innerHTML = [
-      span(BODY_LABEL[state.body]),
-      'up to ' + span(budgetText),
-      span(state.fuel.join(' or ')),
-      span(gearbox),
-      span(mileage),
-      'for ' + span(state.use.toLowerCase())
-    ].join(' · ');
-
-    const link = new URLSearchParams({
-      car_type: LINK_CAR_TYPE[state.body],
-      budget: String(state.budget >= 60 ? 200 : state.budget),
-      fuel: state.fuel.join(','),
-      transmission: state.trans,
-      mileage: state.mil,
-      usage: state.use
-    });
-    runBtn.setAttribute('href', RUN_URL + '/?' + link.toString());
-  }
-
-  document.querySelectorAll('[data-body]').forEach((btn) => {
-    btn.addEventListener('click', () => { state.body = btn.dataset.body; render(); });
+  const toggle = document.querySelector('.menu-toggle');
+  const nav = document.querySelector('nav.main');
+  toggle.addEventListener('click', () => {
+    const open = nav.classList.toggle('open');
+    toggle.setAttribute('aria-expanded', open);
   });
-  document.querySelectorAll('[data-fuel]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const f = btn.dataset.fuel;
-      if (state.fuel.includes(f)) {
-        if (state.fuel.length > 1) state.fuel = state.fuel.filter((x) => x !== f);
-      } else {
-        state.fuel.push(f);
-      }
-      render();
-    });
-  });
-  document.querySelectorAll('[data-trans]').forEach((btn) => {
-    btn.addEventListener('click', () => { state.trans = btn.dataset.trans; render(); });
-  });
-  document.querySelectorAll('[data-mil]').forEach((btn) => {
-    btn.addEventListener('click', () => { state.mil = btn.dataset.mil; render(); });
-  });
-  budgetInput.addEventListener('input', (e) => {
-    state.budget = parseFloat(e.target.value);
-    render();
-  });
-  useSelect.addEventListener('change', (e) => {
-    state.use = e.target.value;
-    render();
-  });
-
-  // Point every "open the advisor" link at APP_URL
-  document.querySelectorAll('[data-app-link]').forEach((link) => {
-    link.href = APP_URL;
-  });
-
-  render();
 </script>
-
 </body>
 </html>

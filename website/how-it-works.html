@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How it works | Tech Savvy AI Car Advisor</title>
+  <meta name="description" content="How the Tech Savvy AI Car Advisor turns your needs into car recommendations.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="index.html"><span class="brand-mark">TS</span> Tech Savvy</a>
+    <button class="menu-toggle" aria-label="Open menu" aria-expanded="false">&#9776;</button>
+    <nav class="main">
+      <a href="index.html">Home</a>
+      <a href="how-it-works.html" aria-current="page">How it works</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+      <a class="btn" href="https://dwnvkwxtlpw5gcbwgece2a.streamlit.app" target="_blank" rel="noopener">Open the advisor</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <p class="eyebrow">How it works</p>
+      <h1>From your needs to a shortlist in four steps.</h1>
+      <p class="lead">No jargon and no sign-up needed to start. Answer a few questions and the advisor does the research.</p>
+    </div>
+  </section>
+
+  <section class="soft">
+    <div class="wrap">
+      <div class="grid">
+        <div class="card"><div class="num">1</div><h3>Tell us about you</h3><p>Your budget, how many people ride with you, where you drive, and whether you prefer petrol, diesel, electric or hybrid.</p></div>
+        <div class="card"><div class="num">2</div><h3>We search</h3><p>The advisor looks at current information on models, prices and features that match your brief.</p></div>
+        <div class="card"><div class="num">3</div><h3>You get a shortlist</h3><p>You receive a set of suggestions, each with the reasons it fits and the trade-offs to know about.</p></div>
+        <div class="card"><div class="num">4</div><h3>Check and decide</h3><p>Take the shortlist to a test drive and a dealer. Confirm prices, specifications and availability before you buy.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>Ready to try it?</h2>
+      <p class="lead">Open the advisor and tell it what you need.</p>
+      <div class="hero-actions">
+        <a class="btn" href="https://dwnvkwxtlpw5gcbwgece2a.streamlit.app" target="_blank" rel="noopener">Open the advisor</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <span>&copy; 2026 Tech Savvy. All rights reserved.</span>
+    <nav>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="terms.html">Terms</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+  const toggle = document.querySelector('.menu-toggle');
+  const nav = document.querySelector('nav.main');
+  toggle.addEventListener('click', () => {
+    const open = nav.classList.toggle('open');
+    toggle.setAttribute('aria-expanded', open);
+  });
+</script>
+</body>
+</html>
