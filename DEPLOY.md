@@ -63,6 +63,13 @@ TAVILY_API_KEY = "your-new-tavily-key"
 - Open the privacy notice and the terms from the footer.
 - Try the search on a phone as well as a computer.
 
+## How the website shows the advisor
+
+The website's **advisor** page shows the app inside the site, using the app's direct address (`https://your-app-name.streamlit.app/~/+/`). Streamlit's normal page for an app cannot be shown inside another website, so the direct address is used instead. Visitors who prefer, or whose browser has trouble, can use **Open in a new tab**, which uses the normal address.
+
+- If Streamlit ever changes that direct address, the frame will stop working. Update the line that builds `frame.src` in `website/site.js`.
+- Apps on Streamlit Community Cloud can go to sleep when nobody has used them for a while. The first visit afterwards can be slow, or the frame can stay blank. If so, open the app once in a new tab to wake it.
+
 ## Limits to know
 
 - **Searches per visit:** `MAX_SEARCHES_PER_VISIT` in `app.py` (default 5). The count is per browser session, so reloading the page starts a new count. It is a basic guard, not a hard cap.

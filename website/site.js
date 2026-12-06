@@ -170,7 +170,12 @@
     var embedded = new URLSearchParams(forApp);
     embedded.set('embed', 'true');
 
-    frame.src = APP_URL + '/?' + embedded.toString();
+    // Streamlit Community Cloud wraps every app in its own page. That wrapper cannot be shown inside
+    // another site: its embed mode makes the app only 150px tall, and without embed mode its sign-in
+    // step fails inside a frame. The app itself is served at /~/+/ . Showing that address fills the
+    // whole frame and works even when the browser blocks third-party cookies.
+    // The "Open in a new tab" links below keep using the normal address.
+    frame.src = APP_URL + '/~/+/?' + embedded.toString();
 
     var newTab = document.querySelectorAll('[data-open-app]');
     newTab.forEach(function (a) {
