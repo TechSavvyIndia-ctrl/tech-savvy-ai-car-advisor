@@ -13,7 +13,7 @@ Nothing here is published yet. Work through the checklist first.
 
 1. **Rotate every key that was pasted into chat.** Create new Gemini and Tavily keys and revoke the old ones. Only the new keys go into the hosting settings in step 2.
 2. **Check billing.** The Gemini and Tavily usage is billed to your accounts. Free tiers have limits, and public visitors can use them up quickly. Set spending limits where the provider offers them, and watch usage after launch.
-3. **Set the public app address.** After step 2 gives you an address such as `https://your-app-name.streamlit.app`, replace `http://localhost:8514` in `website/index.html` with it. There are several places; use your editor's find-and-replace.
+3. **Set the public app address.** After step 2 gives you an address such as `https://your-app-name.streamlit.app`, open `website/index.html`, find the line `const APP_URL = ...` near the end of the page's script, and replace the address inside the quotes. Every link on the site uses that one setting.
 4. **Fill in the placeholders.** Add a contact email and a governing jurisdiction in `website/privacy.html` and `website/terms.html` (look for the square brackets).
 5. **Get the legal pages reviewed.** The privacy notice and terms are drafts. Have a qualified adviser check them before launch.
 

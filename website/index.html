@@ -648,7 +648,7 @@
       <a href="#how">How it works</a>
       <a href="#output">Output</a>
       <a href="#faq">FAQ</a>
-      <a class="btn btn-accent btn-sm" href="http://localhost:8514" target="_blank" rel="noopener">Run a search <span class="arrow">→</span></a>
+      <a class="btn btn-accent btn-sm" href="#" data-app-link target="_blank" rel="noopener">Run a search <span class="arrow">→</span></a>
     </div>
   </div>
 </nav>
@@ -665,7 +665,7 @@
       <div class="hero-side">
         <p>Set your budget, fuel, gearbox and how you drive. Our AI advisor researches current Indian prices and specifications, then returns three cars with trade-offs and sources.</p>
         <div class="hero-cta">
-          <a class="btn btn-accent" href="http://localhost:8514" target="_blank" rel="noopener">Start a search <span class="arrow">→</span></a>
+          <a class="btn btn-accent" href="#" data-app-link target="_blank" rel="noopener">Start a search <span class="arrow">→</span></a>
           <a class="btn btn-line" href="#platform">Explore the platform</a>
         </div>
       </div>
@@ -797,7 +797,7 @@
         <div class="readout">
           <p class="brief-line" id="brief" aria-live="polite"></p>
           <div class="stage-cta">
-            <a class="btn btn-accent" id="runBtn" href="http://localhost:8514" target="_blank" rel="noopener">Open this brief <span class="arrow">→</span></a>
+            <a class="btn btn-accent" id="runBtn" href="#" data-app-link target="_blank" rel="noopener">Open this brief <span class="arrow">→</span></a>
             <small>Opens the AI advisor in a new tab</small>
           </div>
         </div>
@@ -933,7 +933,7 @@
       <span class="eyebrow">Start now</span>
       <h2>Stop scrolling listings.<br>Start with a shortlist.</h2>
       <p>Answer a few questions and get three cars worth visiting, with prices and sources.</p>
-      <a class="btn" href="http://localhost:8514" target="_blank" rel="noopener">Run my search <span class="arrow">→</span></a>
+      <a class="btn" href="#" data-app-link target="_blank" rel="noopener">Run my search <span class="arrow">→</span></a>
     </div>
   </div>
 </section>
@@ -983,7 +983,7 @@
       <div>
         <h5>Help</h5>
         <a href="#faq">FAQ</a>
-        <a href="http://localhost:8514" target="_blank" rel="noopener">Run a search</a>
+        <a href="#" data-app-link target="_blank" rel="noopener">Run a search</a>
         <a href="privacy.html">Privacy notice</a>
         <a href="terms.html">Terms of use</a>
       </div>
@@ -1015,7 +1015,10 @@
   document.querySelectorAll('.rv').forEach((el) => io.observe(el));
 
   // Live brief configurator
-  const RUN_URL = 'http://localhost:8514';
+  // The public address of the advisor app. Change this ONE line when the app is deployed.
+  // While testing on this computer, keep it as the local address.
+  const APP_URL = 'http://localhost:8514';
+  const RUN_URL = APP_URL;
   const BODY_LABEL = { hatch: 'Hatchback', sedan: 'Sedan', suv: 'SUV', mpv: 'MPV', ev: 'Electric' };
   // Same labels the advisor form uses, so the brief fills it in exactly
   const LINK_CAR_TYPE = { hatch: 'Hatchback', sedan: 'Sedan', suv: 'SUV (any size)', mpv: 'MPV / 7-Seater', ev: 'Electric Vehicle' };
@@ -1097,6 +1100,11 @@
   useSelect.addEventListener('change', (e) => {
     state.use = e.target.value;
     render();
+  });
+
+  // Point every "open the advisor" link at APP_URL
+  document.querySelectorAll('[data-app-link]').forEach((link) => {
+    link.href = APP_URL;
   });
 
   render();
